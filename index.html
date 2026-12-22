@@ -92,13 +92,19 @@
 .hero.compact-hero.wide-original-hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:#fff9f2}
 .wide-original-hero .original-scene{width:100%;margin:0;position:relative}
 .original-art-frame{position:relative;display:flex;justify-content:center;align-items:center;isolation:isolate;overflow:hidden;height:clamp(320px,30vw,430px);background:#7bcef2}
-.original-art-frame::before{content:"";position:absolute;inset:-30px;z-index:-1;background:linear-gradient(90deg,#164b6322,#ffffff00 25%,#ffffff00 75%,#164b6322),url("./hero.webp") center / cover no-repeat;filter:blur(25px);opacity:.88}
+
 .original-art-frame .brand-art{display:block;height:100%;width:auto;max-width:100%;aspect-ratio:1450/816;border-radius:0;box-shadow:0 0 38px #24485f30;flex:none}
 .wide-original-hero .visual figcaption{padding:.25rem max(20px,calc((100% - 1180px)/2));background:#fff9f2}
 .wide-original-hero .hero-copy{width:min(1180px,calc(100% - 40px));margin:0 auto;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:15px 0 20px;border-bottom:1px solid var(--line)}
 .wide-original-hero .hero-copy h1{font-size:clamp(1.65rem,3vw,2.45rem);margin:0;line-height:1.12}
 .wide-original-hero .hero-copy p{margin:.25rem 0 0;max-width:70ch}
 @media(max-width:760px){.original-art-frame{height:auto;aspect-ratio:1450/816}.original-art-frame::before{display:none}.original-art-frame .brand-art{width:100%;height:auto;max-width:none;box-shadow:none}.wide-original-hero .hero-copy{flex-direction:column;align-items:stretch;gap:12px;padding:12px 0 18px}.wide-original-hero .hero-copy .button{width:100%}.wide-original-hero .visual figcaption{padding:.3rem 14px}}
+
+/* Panoramic outpaint: crisp side artwork, no blurred background or letterboxing. */
+.original-art-frame{height:auto;aspect-ratio:2036/740;background:#20a9e4;overflow:hidden}
+.original-art-frame .brand-art{width:100%;height:auto;max-width:none;aspect-ratio:2036/740;box-shadow:none}
+.original-scene .sd-swing-left{transform-origin:93px 243px}.original-scene .sd-swing-right{transform-origin:1348px 243px}
+@media(max-width:760px){.original-art-frame{aspect-ratio:1450/816}.original-art-frame .brand-art{width:100%;height:100%;aspect-ratio:1450/816}}
 </style>
 </head>
 <body id="top">
@@ -107,21 +113,21 @@
 <main id="main">
 <section class="hero compact-hero wide-original-hero" aria-labelledby="hero-title">
 <figure class="visual compact-scene original-scene" id="brand-scene">
-<div class="original-art-frame"><svg class="brand-art" viewBox="0 0 1450 816" role="img" aria-label="СусіДДушка — товари по-сусідськи для всієї родини: іграшки, канцтовари, товари для дому">
+<div class="original-art-frame"><svg class="brand-art" viewBox="0 0 2036 740" preserveAspectRatio="xMidYMid slice" role="img" aria-label="СусіДДушка — товари по-сусідськи для всієї родини: іграшки, канцтовари, товари для дому">
 <defs>
-<image id="sd-original" href="./hero.webp" width="1450" height="816"/>
+<image id="sd-original" href="./hero-panorama.webp" x="-358.45" y="0" width="2191.604" height="831" preserveAspectRatio="none"/>
 <filter id="sd-feather" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
 <mask id="sd-left-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1450" height="816"><path fill="#fff" filter="url(#sd-feather)" d="M73 229 L278 296 L295 267 L353 265 L410 294 L474 326 L532 354 L609 389 L650 422 L663 473 L612 467 L529 451 L448 439 L373 426 L294 421 L246 354 L68 258 Z"/></mask>
 <mask id="sd-right-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1450" height="816"><path fill="#fff" filter="url(#sd-feather)" d="M1373 228 L1168 295 L1150 266 L1096 263 L1040 290 L978 324 L917 354 L843 395 L798 425 L784 474 L849 470 L925 453 L1004 437 L1081 426 L1160 421 L1207 353 L1380 259 Z"/></mask>
 <clipPath id="sd-big-eye"><path d="M696 250Q698 240 711 240Q725 239 729 251Q722 260 710 259Q699 259 696 250Z"/></clipPath>
 <linearGradient id="sd-lid" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#48c7ef"/><stop offset="1" stop-color="#1b659c"/></linearGradient>
 </defs>
-<use href="#sd-original"/>
+<g transform="translate(333 0) scale(.929)"><use href="#sd-original"/>
 <g class="sd-effects" aria-hidden="true">
 <g mask="url(#sd-left-mask)"><g class="sd-swing-left"><use href="#sd-original"/><g class="sd-side-eye sd-look-left"><ellipse cx="324" cy="290.5" rx="4" ry="3.5" fill="#f5faff"/><ellipse class="sd-tiny-pupil" cx="325" cy="290.7" rx="2.2" ry="2.6" fill="#172034"/><path class="sd-tiny-lid" d="M320 291q4-3 8 0" fill="none" stroke="#22374b" stroke-width="2.3" stroke-linecap="round"/></g></g></g>
 <g mask="url(#sd-right-mask)"><g class="sd-swing-right"><use href="#sd-original"/><g class="sd-side-eye sd-look-right"><ellipse cx="1092.5" cy="292" rx="4.7" ry="3.4" fill="#f5faff"/><ellipse class="sd-tiny-pupil" cx="1091.8" cy="292" rx="2.4" ry="2.5" fill="#172034"/><path class="sd-tiny-lid" d="M1088 292q4.5-3 9 0" fill="none" stroke="#22374b" stroke-width="2.3" stroke-linecap="round"/></g></g></g>
-<g clip-path="url(#sd-big-eye)"><path fill="#fffdf5" d="M696 250Q698 240 711 240Q725 239 729 251Q722 260 710 259Q699 259 696 250Z"/><g class="sd-main-pupil"><ellipse cx="712" cy="251" rx="6.3" ry="7" fill="#151b26"/><circle cx="710" cy="248.4" r="1.4" fill="#fff"/></g><path class="sd-main-lid" fill="url(#sd-lid)" d="M694 238H731V261H694Z"/></g>
-</g></svg></div>
+<g transform="translate(-1.5 -2.5)" clip-path="url(#sd-big-eye)"><path fill="#fffdf5" d="M696 250Q698 240 711 240Q725 239 729 251Q722 260 710 259Q699 259 696 250Z"/><g class="sd-main-pupil"><ellipse cx="712" cy="251" rx="6.3" ry="7" fill="#151b26"/><circle cx="710" cy="248.4" r="1.4" fill="#fff"/></g><path class="sd-main-lid" fill="url(#sd-lid)" d="M694 238H731V261H694Z"/></g>
+</g></g></svg></div>
 <figcaption><span>Ілюстрація бренду, не перелік товарів у наявності.</span><button type="button" id="motion-toggle" aria-pressed="false">Призупинити анімацію</button></figcaption></figure>
 <div class="wrap hero-copy"><div><h1 id="hero-title">Для родини. <em>Для дому.</em></h1><p>Іграшки, канцтовари та корисні дрібниці для затишку.</p></div><a class="button" href="#catalog" data-bird-action="catalog">Переглянути товари й ціни <span aria-hidden="true">&nbsp;↓</span></a></div>
 </section>
