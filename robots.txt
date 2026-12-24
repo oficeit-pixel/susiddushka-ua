@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oficeit-pixel.github.io/susiddushka-ua/sitemap.xml
