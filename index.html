@@ -6,7 +6,7 @@
 
 <meta name="theme-color" content="#fff9f2">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-2hdMgFggkn/DdChF0kWLZZ7AxDFRXPyV0ccJKgwSKnA=' 'sha256-WMS2M0tR+APF3VDfD6tDwqDIIol+xrv6fjnJkdUyduk='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-2hdMgFggkn/DdChF0kWLZZ7AxDFRXPyV0ccJKgwSKnA=' 'sha256-ZjN7T7m8UQTdlpIeIUodxDcMLet8+/EkeGWVTnx/MH4='; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>СусіДДушка — іграшки, канцтовари й товари для дому</title>
 <style>
 :root{--ink:#252e3c;--muted:#4a5668;--navy:#164b63;--red:#ad2233;--cream:#fff9f2;--line:#e8ddd1;--white:#fff;--blue:#e5f4f8}
@@ -232,7 +232,7 @@ function sdSeasons(x){
 }
  const seasonMatches=el=>!season.value||(el.dataset.seasons||'').split(',').includes(season.value);
  const ageMatches=el=>!age.value||el.dataset.age===age.value;
- const cards=Array.from(listed.children), norm=x=>x.toLocaleLowerCase('uk').replace(/[’‘ʼ']/g,'').trim(), page=25;
+ const cards=Array.from(listed.children), norm=x=>x.toLocaleLowerCase('uk').replace(/[’‘ʼ']/g,'').trim(), page=28;
  let pageNumber=1;
  for(const b of [...new Set(cards.map(el=>el.dataset.brand).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'uk')))brand.add(new Option(b,b));
  for(const el of cards){try{el.dataset.seasons=sdSeasons(JSON.parse(el.dataset.product)).join(',')}catch{el.dataset.seasons='unknown'}}
