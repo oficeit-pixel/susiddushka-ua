@@ -1,0 +1,19 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px/1.5 system-ui;max-width:900px;margin:auto;padding:16px;background:#fff9f2;color:#252e3c}input,select,button{font:inherit;padding:8px;margin:3px;min-height:44px;max-width:100%}.row{background:#fff;border:1px solid #e8ddd1;border-radius:10px;padding:10px;margin:8px 0}</style>
+<title>Замовлення · СусіДДушка</title><h1>Оформлення замовлення</h1>
+<input id="q" placeholder="Пошук товару"><div id="found"></div><h2>Кошик</h2><div id="cart">Порожньо</div>
+<form id="f"><input name="name" placeholder="Імʼя" required><input name="phone" type="tel" placeholder="+380…" required>
+<select name="delivery"><option value="nova_poshta">Нова пошта</option><option value="ukrposhta">Укрпошта</option><option value="courier">Курʼєр</option><option value="pickup">Самовивіз</option></select>
+<input name="address" placeholder="Місто, відділення або адреса" required size="35">
+<p><label><input type="checkbox" name="consent" required> Погоджуюся на обробку моїх даних для виконання замовлення</label></p><button>Замовити</button></form><p id="msg" role="status"></p>
+<script>
+const $=s=>document.querySelector(s),cart=new Map();
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+function draw(){let sum=0;const r=[...cart.values()].map(i=>{sum+=i.price*i.qty;return el('div',{className:'row'},`${i.title} × ${i.qty} `,el('button',{textContent:'Прибрати',onclick:()=>{cart.delete(i.sku);draw()}}))});
+$('#cart').replaceChildren(...(r.length?[...r,el('b',{textContent:'Разом: '+(sum/100).toFixed(2)+' грн (без доставки)'})]:['Порожньо']))}
+async function find(){const p=await(await fetch('/api/products?q='+encodeURIComponent($('#q').value))).json();
+$('#found').replaceChildren(...p.slice(0,10).map(x=>el('div',{className:'row'},`${x.title} · ${(x.price/100).toFixed(2)} грн `,el('button',{textContent:'У кошик',onclick:()=>{const i=cart.get(x.sku)||{...x,qty:0};i.qty=Math.min(99,i.qty+1);cart.set(x.sku,i);draw()}}))))}
+$('#q').oninput=find;find();
+$('#f').onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));b.consent=b.consent==='on';b.items=[...cart.values()].map(i=>({sku:i.sku,qty:i.qty}));
+const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),d=await r.json();
+$('#msg').textContent=r.ok?`Дякуємо! Замовлення №${d.id} прийнято, ми зателефонуємо для підтвердження.`:d.error;if(r.ok){cart.clear();draw();e.target.reset()}};
+</script>

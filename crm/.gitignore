@@ -1,0 +1,4 @@
+shop.db
+shop.db-*
+.env
+__pycache__/
