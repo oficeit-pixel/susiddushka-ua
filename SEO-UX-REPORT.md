@@ -17,3 +17,31 @@ GitHub Pages проект розміщений у підкаталозі. Роб
 - [ ] Текстовий експорт має лише публічні SD-SKU; Telegram відкривається тільки за дією користувача. Не надсилати тестових заявок.
 - [ ] Перевірити 320, 390, 768 та 1280 px: відсутність горизонтального прокручування, видимість клавіатурного фокуса.
 - [ ] Наявність і ціни довідкові; відсутність кнопки оформлення/оплати; приватні коди і джерело фіда не розкриваються.
+
+## CRO / SEO-UX, 24.12.2026 — clean informational showcase
+
+**Scope:** both pages under `/susiddushka-ua/`. 50 featured cards, 5 470 in the full data file (5 246 with actual photo), unchanged SKU/price/description/availability/photo paths and gallery ordering. No checkout, order creation, payments or promised stock.
+
+### Changed files
+- `index.html`: quiet status badge, clean brand banner (pause remains in footer), four scenario presets, grouped advanced filters, consistent placeholders/card priorities/Telegram controls, FAQ, all 50 featured Product records and stable anchors.
+- `full-catalog.html`: same clean card layout and presets, compact informative status, collapsible additional filters, lookup URL `?sku=SD-…`, per-item inquiry action, FAQ, dynamic ItemList/Product without Offers.
+- `storefront-cro.css`: shared responsive, keyboard-focusable controls, image ratios, title/description clamp, contrast, action hierarchy, reduced-motion.
+- `catalog-presets.js`: explicit-only specs, deterministic scenario selection, safe local photo URLs and neutral category placeholders.
+- `request-list.js`: compatible localStorage list, name/brand/SKU/indicative UAH price, copy and Telegram draft, quick-view details, empty and oversized lists, existing gallery and focus restoration.
+- `SEO-UX-REPORT.md`: this report. Existing `robots.txt` and `sitemap.xml`, canonical, Open Graph/Twitter and informational Organization/WebSite schema retained. Project-path robots file does not control the domain-root robots policy; sitemap URLs are project-scoped.
+
+### Checks before release
+- JS syntax, exact CSP inline hashes and self-only external scripts.
+- 7 categories/51 subcategories, 5 470 SKU/5 246 with photographs unchanged, all 50 featured product JSON records and original photo references exactly unchanged.
+- Presets on the full data: 10 verified 3–5-year toys (review excluded), 21 glass/kitchen, 36 bathroom/storage, 1 376 school/creative items (review excluded). No age or dimensions inferred.
+- 1 H1 per page, unique HTML IDs, descriptive title/metadata, 50 stable featured Product anchors, canonical URLs, no fake Offers or in-stock markup.
+- Safe photo path accepts numbered gallery angles; rejects remote/path traversal. Spec extraction tested for litres, dimensions, battery capacity and watts.
+- Telegram share links follow https://core.telegram.org/api/links#share-links: prepared text with product name, brand, SKU, indicative price; user selects a writable chat. The public news channel is not confirmed as a writable customer chat. No automatic message is sent. Long links fall back to full text copy. Direct delivery requires a verified seller chat or bot.
+
+### Post-deploy manual checklist
+1. Open both pages; confirm the hero, photos, price and short informational status; open FAQ and price details.
+2. Use each preset, combine brand/photo/age/season, reset, price sort, SKU lookup, 25 per page and zero results.
+3. Test both quick views: explicit size/volume, notes without pen or bowl, SKU, price basis, actual status. Show next photo and zoom, then Escape.
+4. Add/remove an item, open list, copy, reload/navigate between pages, check empty state and old localStorage entry. Open Telegram composer without sending; test overflow with a long list.
+5. Check 320–390px and desktop for horizontal overflow, contrast, focus visibility and dialog escape; check images and browser console.
+6. Verify sitemap/canonical URLs, JSON-LD count and absence of Offers; confirm no purchase/stock promise. Compare deployed data hash to base.
