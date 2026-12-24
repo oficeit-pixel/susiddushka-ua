@@ -1,0 +1,21 @@
+# Free isolated QA CRM. No checkout or production customer records.
+services:
+  - type: web
+    name: susiddushka-crm-qa
+    runtime: python
+    plan: free
+    buildCommand: python -m py_compile crm/server.py
+    startCommand: python crm/server.py
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: HOST
+        value: 0.0.0.0
+      - key: ENABLE_ORDER_INTAKE
+        value: "0"
+      - key: PERSISTENT_STORAGE_CONFIRMED
+        value: "0"
