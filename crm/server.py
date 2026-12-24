@@ -10,6 +10,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 CATALOG=Path(os.environ.get("CATALOG_PATH",str(HERE.parent/"full-catalog.json")))
 DB=Path(os.environ.get("DB_PATH",str(HERE/"shop.db")))
+USERNAME=os.environ.get("ADMIN_USERNAME","admin")
 PASSWORD=os.environ.get("ADMIN_PASSWORD","")
 LOCAL=os.environ.get("LOCAL")=="1"
 ORDERS_ENABLED=os.environ.get("ENABLE_ORDER_INTAKE")=="1" and os.environ.get("PERSISTENT_STORAGE_CONFIRMED")=="1"
@@ -175,7 +176,9 @@ class H(BaseHTTPRequestHandler):
             p=urllib.parse.urlparse(self.path).path
             if p=="/api/login":
                 if self.limited("login",10):return self.send({"error":"Забагато спроб"},429)
-                if not hmac.compare_digest(str(b.get("password","")).encode(),PASSWORD.encode()):return self.send({"error":"Невірний пароль"},401)
+                user_ok=hmac.compare_digest(str(b.get("username","")).encode(),USERNAME.encode())
+                pass_ok=hmac.compare_digest(str(b.get("password","")).encode(),PASSWORD.encode())
+                if not (user_ok and pass_ok):return self.send({"error":"Невірний логін або пароль"},401)
                 sid=secrets.token_urlsafe(32)
                 with LOCK:
                     now=time.time()
@@ -237,6 +240,7 @@ class H(BaseHTTPRequestHandler):
         except sqlite3.Error:return self.send({"error":"Помилка сховища"},500)
 
 if __name__=="__main__":
+    if not USERNAME.strip() or len(USERNAME)>120:raise SystemExit("Задайте коректний ADMIN_USERNAME")
     if len(PASSWORD)<16:raise SystemExit("Задайте ADMIN_PASSWORD (мінімум 16 символів)")
     if not LOCAL and not ORIGIN.startswith("https://"):raise SystemExit("Задайте PUBLIC_ORIGIN HTTPS")
     if ORDERS_ENABLED and not os.environ.get("DB_PATH"):raise SystemExit("Для замовлень потрібен окремий постійний DB_PATH")
