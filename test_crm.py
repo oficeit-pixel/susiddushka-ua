@@ -2,7 +2,7 @@ import os,sys,tempfile,subprocess,time,json,urllib.request,urllib.error,http.coo
 from pathlib import Path
 base=Path.cwd();original=(base/"full-catalog.json").read_bytes();d=json.loads(original);p=d["products"][0];password="qa-"+os.urandom(24).hex()
 with tempfile.TemporaryDirectory(dir=base) as td:
- env=dict(os.environ,ADMIN_PASSWORD=password,LOCAL="1",PORT="8789",HOST="127.0.0.1",DB_PATH=td+"/qa.db",CATALOG_PATH=str(base/"full-catalog.json"),ENABLE_ORDER_INTAKE="0",PERSISTENT_STORAGE_CONFIRMED="0")
+ env=dict(os.environ,ADMIN_PASSWORD=password,ADMIN_USERNAME="manager",LOCAL="1",PORT="8789",HOST="127.0.0.1",DB_PATH=td+"/qa.db",CATALOG_PATH=str(base/"full-catalog.json"),ENABLE_ORDER_INTAKE="0",PERSISTENT_STORAGE_CONFIRMED="0")
  proc=subprocess.Popen([sys.executable,"crm/server.py"],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
  try:
   baseurl="http://127.0.0.1:8789";jar=http.cookiejar.CookieJar();op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
@@ -22,9 +22,11 @@ with tempfile.TemporaryDirectory(dir=base) as td:
   assert call("/admin")[0]==200 and "noindex" in call("/admin")[2]["X-Robots-Tag"]
   for pth in ["/api/products","/api/meta","/api/orders","/api/audit","/api/export"]:assert call(pth)[0]==401,pth
   assert call("/api/order",{"items":[]})[0]==403
-  assert call("/api/login",{"password":"wrong"})[0]==401
-  assert call("/api/login",{"password":password},origin="https://evil.example")[0]==403
-  code,_,h=call("/api/login",{"password":password});assert code==200 and "HttpOnly" in h["Set-Cookie"] and "SameSite=Strict" in h["Set-Cookie"]
+  assert call("/api/login",{"username":"manager","password":"wrong"})[0]==401
+  assert call("/api/login",{"username":"bad-user","password":password})[0]==401
+  assert call("/api/login",{"password":password})[0]==401
+  assert call("/api/login",{"username":"manager","password":password},origin="https://evil.example")[0]==403
+  code,_,h=call("/api/login",{"username":"manager","password":password});assert code==200 and "HttpOnly" in h["Set-Cookie"] and "SameSite=Strict" in h["Set-Cookie"]
   assert call("/api/meta")[1]["product_count"]==5470
   assert call("/api/orders")[1]==[] and call("/api/meta")[1]["customers"]==[]
   old=call("/api/export")[1];assert old==d
